@@ -1,0 +1,80 @@
+<html>
+
+<head>
+    <style>
+        .addtocartbutton {
+            background-color: yellow;
+            color: black;
+            border: black;
+            border-radius: 50px;
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        .requestnowbutton {
+            background-color: black;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding-left: 10px;
+            padding-right: 10px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        .scheduleforlaterbutton {
+            background-color: grey;
+            color: black;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            padding-left: 10px;
+            padding-right: 10px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        .gamingbutton {
+            background-color: grey;
+            color: black;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            padding-left: 10px;
+            padding-right: 10px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        .gamingbutton2 {
+            background-color: black;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding-left: 10px;
+            padding-right: 10px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+    </style>
+    <title></title>
+</head>
+
+<body>
+    <button class="addtocartbutton"> Add to Cart</button>
+    <button class="requestnowbutton"> Request Now</button>
+    <button class="scheduleforlaterbutton"> Schedule for later</button>
+    <button  onclick="turnOn()" class="gamingbutton ">Gaming</button>
+    <script>
+        function turnOn() {
+            const check = document.querySelector('.gamingbutton')
+            if (check.classList.contains('gamingbutton2')) {
+                check.classList.remove('gamingbutton2');
+            }
+            else { check.classList.add('gamingbutton2'); }
+
+        }
+    </script>
+</body>
+
+</html>

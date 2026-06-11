@@ -1,0 +1,83 @@
+<html>
+
+<head>
+    <style>
+        .grey {
+            background-color: grey;
+            color: black;
+            padding-left: 10px;
+            padding-bottom: 10px;
+            padding-right: 10px;
+            padding-top: 10px;
+            border: none;
+            font-weight: bold;
+            border-radius: 20px;
+        }
+
+        .grey2 {
+
+            background-color: grey;
+            color: black;
+            padding-left: 10px;
+            padding-bottom: 10px;
+            padding-right: 10px;
+            padding-top: 10px;
+            border: none;
+            font-weight: bold;
+            border-radius: 20px;
+        }
+
+        .grey3 {
+
+            background-color: grey;
+            color: black;
+            padding-left: 10px;
+            padding-bottom: 10px;
+            padding-right: 10px;
+            padding-top: 10px;
+            border: none;
+            font-weight: bold;
+            border-radius: 20px;
+        }
+
+        .black {
+            background-color: black;
+            color: white;
+            font-weight: bold;
+            border-radius: 20px;
+        }
+    </style>
+    <title></title>
+</head>
+
+<body>
+    <button onclick="change('.grey');  check('.grey','.grey2','.grey3')" class="grey"> Gaming</button>
+    <button onclick="change('.grey2');  check('.grey2','.grey','.grey3')" class="grey2"> Music</button>
+    <button onclick="change('.grey3');   check('.grey3','.grey','.grey3')" class="grey3"> Tech</button>
+    <script>
+        function change(thing) {
+            const a = document.querySelector(thing);
+
+            if (a.classList.contains('black')) {
+                a.classList.remove('black');
+            }
+
+            else { a.classList.add('black'); }
+
+
+
+        }
+
+        function check(thing, thing2, thing3) {
+            const b = document.querySelector(thing);
+            const d = document.querySelector(thing2);
+            const e = document.querySelector(thing3);
+            if (d.classList.contains('black') || e.classList.contains('balck')) {
+                b.classList.remove('balck');
+            }
+
+        }
+    </script>
+</body>
+
+</html>

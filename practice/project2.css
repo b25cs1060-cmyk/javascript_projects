@@ -1,0 +1,46 @@
+ body{
+            background-color: rgb(76, 66, 66);
+            color: white;
+            font-weight: bold;
+            font-family: Arial;
+
+        }
+        .resetbutton{
+            padding-left: 10px;
+            padding-right: 10px;
+            padding-top: 6px;
+            padding-bottom: 6px;
+            font-size:20px;
+        }
+
+        .Rockpaperscissorpara{
+            font-size: large;
+        }
+        .para2{
+            font-size: medium;
+        }
+        .para3{
+            font-size: medium;
+        }
+        .para4{
+            font-size: medium;
+        }
+        .scissorsimage{
+            background-color:transparent;
+            border-radius:60px;
+            height: 150px;
+            border-width: 3px ;
+            border: black;
+            width : 120px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-left: 10px;
+             
+
+        }
+        .rockimage{
+
+        }
+        .paperimage{
+
+        }

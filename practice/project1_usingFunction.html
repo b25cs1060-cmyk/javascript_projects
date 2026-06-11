@@ -1,0 +1,31 @@
+<html>
+
+<head>
+    <title>
+         projects
+    </title>
+</head>
+
+<body>
+<p> YouTube Subscribe Button
+    </p>
+    <button
+         onclick=" change();
+             
+             ">subscribe</button>
+  
+</body>
+<script>
+       
+      //in order to make the code cleaner , we should rather use function 
+      function change(){
+                         if(document.querySelector('button').innerHTML==='subscribe')
+                                {document.querySelector('button').innerHTML='subscribed';}
+                         else{
+                                document.querySelector('button').innerHTML='subscribe'; }
+      } 
+      
+ 
+    </script>
+
+</html>

@@ -1,0 +1,35 @@
+<html>
+
+<head>
+    <title>
+
+    </title>
+</head>
+
+
+<body>
+    <button onclick="show()">Show Quantity</button>
+    <button>Add to Cart</button>
+    <button onclick="addItem(2)">+2</button>
+    <button onclick="addItem(3)">+3</button>
+    <button onclick="addItem(4)">+4</button>
+    <button onclick="addItem(5)">+5</button>
+    <button onclick="addItem(-1)">Remove from cart</button>
+    <button onclick="addItem(-2)">-2</button>
+    <button onclick="addItem(-3)">-3</button>
+    <p class="para"></p>
+
+    <script>
+        let Quantity = 0;
+        function addItem(amount) {
+            Quantity += Number(amount);
+        }
+        function show() {
+            document.querySelector('.para').innerHTML = `Cart Quantity=${Quantity}`;
+        }
+
+    </script>
+</body>
+
+
+</html>

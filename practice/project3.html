@@ -1,0 +1,76 @@
+<html>
+
+<head>
+  <style>
+    .calculatebutton {
+      background-color: green;
+      color: white;
+      border: none;
+      padding-left: 10px;
+      padding-right: 10px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+      font-family:chiller;
+      font-weight: bold;
+      margin:10 px;
+    }
+
+    .input{
+       padding-left: 10px;
+      padding-right: 10px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+      border-radius: 50 px;
+      font-family: chiller;
+      font-weight: bold;
+        margin:10 px;
+    }
+
+  </style>
+  <title>
+    project3
+  </title>
+</head>
+
+<body>
+  <p>Amazon Shipping calculator</p>
+  <p>Orders under $40= +$10 Shipping</p>
+  <p>Orders over $40= FREE Shipping</p>
+  <input 
+      class="jsinput input" 
+      placeholder="Cost of order"
+      onkeydown="console.log('typing')">
+  <button
+       class="js-calculatebutton calculatebutton"
+       onclick="insert(calculateTotal())"
+       onkeydown="
+       let p=event.key;
+       if(p==='Enter'){
+                insert(calculateTotal());
+
+       }"
+       >Calculate</button>
+  <p class="para"></p>
+</body>
+<script>
+  function calculateTotal() {
+    const inputElement = document.querySelector('.input');
+    let b = Number((inputElement.value));
+    
+    if (b < 40) {
+      b+=10;
+    }
+    else { b+=0; }
+return b;
+  }
+
+  function insert(value){
+    document.querySelector('.para').innerHTML=value;
+  }
+
+
+
+
+</script>
+
+</html>

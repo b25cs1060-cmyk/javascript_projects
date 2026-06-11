@@ -1,0 +1,24 @@
+<html>
+
+<head>
+    <title>
+         objects
+    </title>
+</head>
+<button onclick="choice('heads')" class="h">heads</button>
+<button onclick="choice('tails')" class="t">tails</button>
+<p class="para"> </p>
+<body>
+<script>
+   function choice(q){
+    
+    let acessPara=document.querySelector('.para');
+    acessPara.innerHTML= `You chose ${q}`;
+    
+   }    
+ 
+    </script>
+</body>
+
+
+</html>

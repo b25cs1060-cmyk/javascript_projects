@@ -1,0 +1,62 @@
+<html>
+
+<head>
+    <style>
+
+     .subscribebutton{
+        border:none;
+        background-color: black;
+        color: white;
+        padding-top:10px;
+        padding-bottom: 10px;
+        padding-left: 10px;
+        padding-right: 10px;
+        font-weight: bold;
+        border-radius: 50px;
+        cursor:pointer;
+        margin-bottom :30px;
+        font-family: chiller;
+     }
+     body{
+        font-family: Arial;
+        background-color: aqua;
+        
+     }
+     
+     .subscribedbutton{
+        
+        background-color: gray;
+        color: black;
+         }
+    </style>
+    <title>
+         projects
+    </title>
+</head>
+
+<body >
+<p> YouTube Subscribe Button
+    </p>
+    <button 
+         class="js- subscribebutton subscribebutton"
+         onclick="
+             if(document.querySelector('button').innerHTML==='subscribe'){
+                     document.querySelector('button').innerHTML='subscribed';
+                     document.querySelector('button').classList.add('subscribedbutton');
+                    
+                    }
+              else{
+                     document.querySelector('button').innerHTML='subscribe'; 
+                     document.querySelector('button').classList.remove('subscribedbutton'); }
+             ">subscribe</button>
+        
+  
+</body>
+<script>
+       
+      //in order to make the code cleaner , we should rather use function  
+      
+ 
+    </script>
+
+</html>

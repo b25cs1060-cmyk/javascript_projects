@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Amazon Clone</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding-top: 70px; }
+        
+        /* Header Styling */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #131921;
+            height: 60px;
+            padding: 0 20px;
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+        }
+        .logo { height: 35px; margin-top: 10px; }
+        .search-engine {
+            flex: 1;
+            margin: 0 20px;
+            height: 35px;
+            border-radius: 4px;
+            border: none;
+            padding-left: 10px;
+        }
+        .header-right { display: flex; align-items: center; color: white; position: relative; }
+        
+        /* Cart Icon & Badge */
+        .cart-container { position: relative; cursor: pointer; background: none; border: none; }
+        .circle {
+            position: absolute;
+            top: -5px; right: -5px;
+            background-color: #f08804;
+            color: black;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 12px;
+            font-weight: bold;
+            border: none;
+        }
+
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .block {
+            border: 1px solid #e0e0e0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .image-class { height: 180px; margin-bottom: 15px; }
+        .image { width: 100%; height: 100%; object-fit: contain; }
+        .name { height: 40px; overflow: hidden; margin-bottom: 5px; font-size: 14px; }
+        .price { font-weight: bold; margin-bottom: 10px; }
+        
+        .add-to-cart {
+            background-color: #ffd814;
+            border: 1px solid #fcd200;
+            border-radius: 20px;
+            padding: 8px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .add-to-cart:hover { border-color: white;
+                             border-width: 1px }    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="images/amazon-mobile-logo-white.png" class="logo">
+        <input placeholder="Search" class="search-engine">
+        <div class="header-right">
+            <div style="margin-right: 15px; font-size: 12px; cursor: pointer;">
+                Returns<br><strong>& Orders</strong>
+            </div>
+            <button class="cart-container">
+                <img src="images/cart-icon.png" style="width: 35px;">
+                <span class="circle">0</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="products-grid" id="product-container"></div>
+
+    <script>
+        const products = [
+            {
+                id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+                image: "images/products/6-piece-white-dinner-plate-set.jpg",
+                name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
+                rating: { stars: 4.5, count: 87 },
+                priceCents: 1090
+            },
+            {
+                id: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
+                image: "images/products/adults-plain-cotton-tshirt-2-pack-teal.jpg",
+                name: "Intermediate Size Basketball",
+                rating: { stars: 4, count: 127 },
+                priceCents: 2095
+            }
+            // ... add other products here
+        ];
+
+        let productsHTML = '';
+
+        products.forEach((product) => {
+            productsHTML += `
+                <div class="block">
+                    <div class="image-class"><img class="image" src="${product.image}"></div>
+                    <div class="name"><strong>${product.name}</strong></div>
+                    <div class="rating-stars">⭐ ${product.stars || 4.5} (${product.rating.count})</div>
+                    <div class="price">$${(product.priceCents / 100).toFixed(2)}</div>
+                    <button class="add-to-cart js-add-to-cart" data-product-id="${product.id}">
+                        Add to Cart
+                    </button>
+                </div>
+            `;
+        });
+
+        document.getElementById('product-container').innerHTML = productsHTML;
+        let cartQuantity= JSON.parse(localStorage.getItem('cartQuantity'));
+        if(cartQuantity===null){
+       cartQuantity = 0;
+        }
+        
+
+        document.querySelectorAll('.js-add-to-cart').forEach((button) => {
+            button.addEventListener('click', () => {
+                // Simplified Logic: Just increment for now
+                cartQuantity += 1;
+                document.querySelector('.circle').innerHTML = cartQuantity;
+                
+                // If you want to track specific items, you'd use the ID:
+                const productId = button.dataset.productId;
+                console.log(`Added product: ${productId}`);
+                localStorage.setItem('cartQuantity',JSON.stringify(cartQuantity));
+            });
+        });
+
+    </script>
+</body>
+</html>

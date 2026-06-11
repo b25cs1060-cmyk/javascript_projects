@@ -1,0 +1,64 @@
+<html>
+    <header>
+        <title>
+         generating dates
+        </title>
+    </header>
+    <body>
+        <input class="input" type="date">
+        <p class="para"></p>
+        
+        
+
+
+        <script>
+            let decideDate;
+        console.log('please enter the desired dated over here');
+        
+        document.querySelector('.input').addEventListener('change',()=>{
+            
+            const a=getDate(document.querySelector('.input'));
+        document.querySelector('.para').innerHTML=`
+            <div><input class=date1 type="checkbox";>${a+7}</div>
+            <div><input class=date2 type="checkbox";>${a+8}</div>
+            <div><input class=date3 type="checkbox";>${a+9}</div>`}
+            )
+                
+                
+                
+                
+                
+        
+        
+        document.querySelector('.date1').addEventListener('click',()=>{
+            document.querySelector('.date2').checked=false;
+            document.querySelector('.date3').checked=false; })
+
+        document.querySelector('.date2').addEventListener('click',()=>{
+            document.querySelector('.date1').checked=false;
+            document.querySelector('.date3').checked=false; })
+
+        document.querySelector('.date3').addEventListener('click',()=>{
+            document.querySelector('.date2').checked=false;
+            document.querySelector('.date1').checked=false; })
+           
+           
+
+
+
+
+
+       
+
+
+
+
+
+
+
+      
+
+            </script>
+    </body>
+
+</html>

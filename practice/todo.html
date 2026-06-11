@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!-- The above states this is using the latest version of HTML, i.e. HTML5 -->
+<html>
+    <head>
+        <title>Todo List App</title>
+        <style>
+            * {
+                font-family: Helvetica, Arial, sans-serif;
+            }
+            body {
+                margin: 5% 30%;
+                background-color: #f7f7f7;
+            }
+
+            #form {
+                display: flex;
+                justify-content: space-evenly;
+            }
+            #form input, #form button {
+                flex-grow: 1;
+                margin: 5px;
+            }
+            
+            #displayingList {
+                display: grid;
+                grid-template-columns: 2fr 2fr 1fr;
+                align-items: center;
+                gap: 5px 10px;
+            }
+            .taskName, .taskDate {
+                padding: 4px;
+                text-align: center;
+
+                font-size: 15px;
+            }
+
+            .taskName {
+                font-weight: bold;
+            }
+            .taskDate {
+                color: #111;
+            }
+
+            input, button {
+                font-size: 14px;
+                padding: 7px 9px;
+            }
+            button {
+                cursor: pointer;
+                transition: background-color 0.3s ease;  /* Animates the color on hover */
+            }
+
+            #addButton {
+                background-color: limegreen;
+                color: white;
+                font-weight: bold;
+                border-style: none;
+            }
+            #addButton:hover {
+                background-color: forestgreen;
+            }
+
+            .deleteButton {
+                background-color: red;
+                color: white;
+                font-weight: bold;
+                border-style: none;
+            }
+            .deleteButton:hover {
+                background-color: darkred;
+            }
+
+        </style>
+    </head>
+    <body>
+        <h1>Todo List</h1>
+        <div id="form">
+            <input type="text" placeholder="Task Name" id="taskNameInput"/>
+            <input type="date" id="taskDateInput"/>
+            <button onclick="add()" id="addButton"> + Add </button>
+        </div>
+        <div id="displayingList">
+        </div>
+        <script>
+            "use strict";
+            // Javascript is kinda relaxed by default when it comes to syntax errors
+            // "use script"; turns strict mode on
+
+            let counter = 0;
+            function add() {
+                // Dynamically generates and adds the new task to DOM
+                let taskName = document.getElementById("taskNameInput").value;
+                let taskDate = document.getElementById("taskDateInput").valueAsDate.toLocaleDateString();
+                let html = `
+                    <div class="taskName taskItem${counter}">${taskName}</div>
+                    <div class="taskDate taskItem${counter}">${taskDate}</div>
+                    <button class="deleteButton taskItem${counter}" onclick="del(${counter});">× Delete</button>
+                `;
+
+                document.getElementById("displayingList").innerHTML += html;
+                counter++;
+
+                // Clear the taskNameInput field for the next task
+                document.getElementById("taskNameInput").value = '';
+            }
+
+            function del(index) {
+                // If index is 42, remove all elements of class taskItem42
+                document.querySelectorAll(`.taskItem${index}`).forEach(
+                    (elem) => elem.remove()
+                )
+            }
+        </script>
+    </body>
+</html>

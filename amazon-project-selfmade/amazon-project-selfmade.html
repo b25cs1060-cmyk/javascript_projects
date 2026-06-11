@@ -1,0 +1,123 @@
+<html>
+    <head>
+        <title>
+            Amazon
+        </title>
+        <style>
+                .para {
+                display: grid;
+                /* This creates 3 equal columns */
+                grid-template-columns: repeat(3, 1fr); 
+                /* Adds space between the cards */
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .price{
+                font-size: 20px;
+                font-weight: bold;
+            }
+
+            /* 2. The Card: Ensure images don't overflow the card */
+            .block {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                border: 1px solid #ddd; /* Added a light border like Amazon */
+                padding: 15px;
+                text-align: center;
+            }
+            .add-to-cart{
+                background-color: green;
+                color: white;
+                border-radius: 100px;
+                padding-left: 10px;
+                padding-right: 10px;
+
+        
+                border: black;
+                font-family: Arial;
+                font-size: large;
+                padding-top: 10px;
+                padding-bottom: 10px;
+                transition:opacity 1s;
+                border-width: 1px; 
+               
+            }
+            .add-to-cart:hover{
+                opacity: 0.5;
+                box-shadow: 10px 10px 10px black;
+                 transition: box-shadow 0.3s;
+            }
+            .add-to-cart:active{
+            
+                background-color: white;
+                color: green;
+            }
+            .amazon-logo {
+                background-color: black;
+                border-radius: 10px;
+              
+               
+            }
+            .search-icon{
+                width: 20px;
+            }
+            .search-input{
+                 width: 1000px;
+                 height: 20px;
+
+            }
+            .head{
+                align-content: baseline;
+                justify-content: space-between; 
+                display: flex;
+                
+
+
+                 
+            }
+            .shopping-icon{
+                width: 50px;
+            }
+
+            .emptyCart{
+                 background-color: red;
+                color: white;
+                border-radius: 100px;
+                padding-left: 10px;
+                padding-right: 10px;
+                border: black;
+                font-family: Arial;
+                font-size: large;
+                padding-top: 5px;
+                padding-bottom: 5px;
+
+            }
+        </style>
+      
+    </head>
+      <body>
+           <p class="head">
+                 
+                 <input class="search-input" placeholder="type your search over here">
+                 <img class="search-icon" src="../images-amazon-project/zoom-button_84300.png">
+                 <button class="js-display-cart-quantity"> Cart quantity : 0</button>
+                 <button class="emptyCart"> Empty the Cart</button>
+                 <button title="this will move you to the next page" ><img  class="shopping-icon js-shopping-icon" src="../images-amazon-project/shopping-cart_12317487.png">
+                 </button>
+                  
+           </p>
+            
+            <p class="para js-para"></p>
+            
+            <script src="./amazon.js">
+             
+
+
+
+            </script>
+            
+
+        </body>
+</html>

@@ -1,0 +1,29 @@
+<html>
+
+<head>
+    <style>
+        button {
+            background-color: beige;
+            color: black;
+            border: black;
+        }
+    </style>
+    <title>
+        Temperature coversion
+    </title>
+</head>
+
+<body>
+    <button onclick="
+            console.log(`So the converted temperature is ${temperatureConversion(temp)}`);">
+        Convert to Farenhite
+    </button>
+    <script>
+        let temp = 45;
+        function temperatureConversion(temp) {
+            return (9 / 5) * temp + 32;
+        }
+    </script>
+</body>
+
+</html>

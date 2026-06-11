@@ -1,0 +1,73 @@
+<html>
+
+<head>
+    <style>
+        button {
+            background-color: beige;
+            color: black;
+            border: black;
+        }
+    </style>
+    <title>
+        coinflip game
+    </title>
+</head>
+
+<body>
+    <button
+        onclick="
+            alert(`${result('heads',computerPlay)}. The score is \n Wins=${score.Wins}\n Losses=${score.Losses}`);">heads</button>
+    <button
+        onclick="
+         alert(`${result('tails',computerPlay)}. The score is \n Wins= ${score.Wins}\n Losses=${score.Losses}`);">tails</button>
+    <button onclick="
+            score.Wins=0;
+            score.Losses=0;"> reset</button>
+    <script>
+        let score = JSON.parse(localStorage.getItem('score'))
+        if (score === null) {
+            score = {
+                Wins: 0,
+                Losses: 0
+            }
+        }
+        localStorage.getItem('score');
+        let computerPlay = '';
+        let result2 = '';
+        let computer = Math.random();
+        if (computer >= 0 && computer <= 0.5) {
+            computerPlay = 'heads';
+
+        }
+        else { computerPlay = 'tails'; }
+        function result(guess, computerPlay) {
+            if (computerPlay === 'heads') {
+                if (guess === 'heads') {
+                    result2 = 'You guessed it right';
+                    score.Wins += 1;
+                }
+                else {
+                    result2 = 'You guessed it wrong';
+                    score.Losses += 1;
+                }
+            }
+            else {
+                if (guess === 'tails') {
+                    result2 = 'You guessed it right';
+                    score.Wins += 1;
+                }
+                else {
+                    result2 = 'You guessed it wrong';
+                    score.Losses += 1;
+                }
+
+            }
+            localStorage.setItem('score', JSON.stringify(score));
+
+            return result2;
+        }
+    </script>
+
+</body>
+
+</html>

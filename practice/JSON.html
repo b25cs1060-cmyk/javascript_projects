@@ -1,0 +1,57 @@
+<html>
+
+<head>
+    <title>
+
+    </title>
+</head>
+
+<body>
+
+</body>
+<script>
+   const object={
+    name:'shoes',
+    ['delivery-time']:1,
+    price:1090,
+    rate : {
+        stars:4,
+        review:'Could do better'
+    }
+   }
+   const object1={
+    message:'Hello'
+   }
+   console.log(object.rate.review);
+   console.log(object.rate.stars);;
+   console.log(object['delivery-time']);
+   console.log( JSON.stringify(object));
+   const jasonstring=JSON.stringify(object);
+   console.log(JSON.parse(jasonstring));
+   console.log('hello'.length);
+   console.log('hello'.toUpperCase());
+   console.log('HELLO'.toLowerCase());
+   object1.message='Good Job!';
+   console.log(object1);
+   const object2=object1;
+   console.log(object2);
+   const object3={
+    message:'Good jOb!'
+   }
+   console.log(object3);
+   console.log(object3===object1);
+   /*this is because the object are just references
+   and object 3 and object 2 have defeerent refernces*/
+   console.log(object2===object1);
+   /*this is becxause earlier we hhave akready anniunced that the refernce "object1" is same as the reference "object2 
+   So when we re making any kind of comparison between the objects , We are making the comparisons between the
+   refeernces"*/
+   console.log(object1.message===object2.message)
+    const object4={
+    message:'Good jOb!'
+   }
+   const message=object4.message;
+   console.log(message);
+</script>
+
+</html>

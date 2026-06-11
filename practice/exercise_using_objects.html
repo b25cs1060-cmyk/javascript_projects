@@ -1,0 +1,37 @@
+<html>
+
+<head>
+    <title>
+
+    </title>
+</head>
+
+<body>
+    <script>
+        const amazonProject = {
+            product1: 'Football',
+            price1: 1090,
+            ['delivery-time1']: '1 day',
+            product2: 'Football2',
+            price2: 1092,
+            ['delivery-time2']: '1 day'
+        }
+        console.log(amazonProject);
+        console.log(amazonProject.price1 += 500);
+        console.log(amazonProject['delivery-time'] = '4 days');
+        console.log(`The cheaper one out of the 2 fatballs is ${compare(amazonProject.product1, amazonProject.product2)}`);
+
+        function compare(property1, property2) {
+            if (property1 > property2) {
+                return property2;
+            }
+            else {
+                return property1;
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>

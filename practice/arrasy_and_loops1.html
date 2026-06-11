@@ -1,0 +1,127 @@
+<html>
+
+<head>
+    <titlt exercise question1titlt>
+</head>
+
+<body>
+    <p class="para">
+
+    </p>
+    <script>
+        let array = [10, 20, 30];
+        array[2] = 99;
+        function getlastvalue(){
+            const a=document.querySelector('.para')
+            const b=a.innerHTML=array[array.length-1];
+            console.log(b);
+        }
+        getlastvalue();
+
+        function arraySwap(){
+           let temp=array[0];
+           array[0]=array[array.lenght-1];
+           array[array.length-1]=temp;
+;
+        }
+        arraySwap();
+        console.log(array);
+
+        let count=[];
+        for( let i=0;i<=5;i++){
+            count[i]=2*i;
+          
+            
+        }
+        let newArray=[];
+        let i=5;
+        while(i>=0){
+         newArray[5-i]=i;
+         i--;
+        }
+        console.log(count);
+        console.log(newArray);
+        
+        let doubledArray=[];
+        for(let i=0;i<array.length;i++){
+            doubledArray[i]=array[i]*2;
+        }
+        console.log(doubledArray);
+let newnewArray=[];
+        function addone(){
+           
+        for(let i=0;i<newArray.length;i++){
+            newnewArray[i]=newArray[i]+1;
+
+
+        }}
+        addone();
+        console.log(newnewArray);
+        function addnum(t){
+            for(let i=0;i<newArray.length;i++){
+                newArray[i]=newArray[i]+Number(t);
+            }
+        }
+        addnum(2);
+        console.log(newArray);
+   array3=[];
+        function addtwoarrays(array1 , array2){
+         
+            for(let i=0;i<array1.length;i++){
+                array3[i]=array1[i]+array2[i];
+                console.log(array3);
+            }
+
+        }
+        addtwoarrays(newArray,newnewArray);
+
+        let arrayb=[1,-2,-9,55,100]
+        let object={
+            maximum:'',
+            minimum:''
+        }
+
+        function returnObject9(array){
+            let max=array[0];
+            let min=array[0];
+            for(let i=1;i<array.length;i++){
+                 if(array[i]>max){
+                    max=array[i];
+                 }
+                }
+
+                for(let i=1;i<array.length;i++){
+                 if(array[i]<min){
+                    min=array[i];
+                 }
+                }
+                object.maximum=max;
+                object.minimum=min;
+                return object;
+
+
+            }
+            console.log(returnObject9(arrayb));
+            let object2={
+                'rudri':0,
+                'divyam':0
+            }
+
+            array2=[rudri, divyam , rudri , divyam , rudri ,rudri];
+            function countWords(array){
+                for(let i=0;i<array.length;i++){
+                 if(arr[i]==='rudri'){
+                    object2.rudri++;
+
+                 }
+                 else{object2.divyam++;}
+                }
+                return object2;
+            }
+            console.log(countWords(array2));
+        
+
+    </script>
+</body>
+
+</html>

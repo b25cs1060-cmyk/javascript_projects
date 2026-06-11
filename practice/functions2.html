@@ -1,0 +1,31 @@
+<html>
+
+
+<head>
+    <style>
+
+    </style>
+    <title>
+        Temperature coversion
+    </title>
+</head>
+
+<body>
+    <button title="This will convert the quantity from miles to km "
+        onclick="console.log(`So the conversion in miles is ${convertLength(length,'miles','km')} `)" ;> km</button>
+    <button title="This will convert the quantity from km to miles "
+        onclick="console.log(`So the conversion in km is ${convertLength(length,'km','miles')} `)" ;> miles</button>
+    </button>
+    <script>
+        let length = 45;
+        function convertLength(length, from, to) {
+            if (from === 'km') {
+                return length / 1.6 + 'km';
+            }
+            else { return length * 1.6 + 'miles'; }
+        }
+
+    </script>
+</body>
+
+</html>
